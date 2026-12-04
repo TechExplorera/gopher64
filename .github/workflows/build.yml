@@ -18,8 +18,10 @@ env:
   RA_HARDCORE: ${{ github.ref_type == 'tag' && 'true' || 'false' }}
   NETPLAY_ID: ${{ github.ref_type == 'tag' && secrets.NETPLAY_ID || 'dev' }}
   OBFSTR_SEED: ${{ github.ref_type == 'tag' && github.run_id || 'FIXED' }}
-  BUILD_PROFILE: ${{ github.ref_type == 'tag' && 'release' || 'dev' }}
-  BUILD_DIR: ${{ github.ref_type == 'tag' && 'release' || 'debug' }}
+  # desktop builds are always optimized so PR artifacts are playable; Android
+  # overrides this below (unsigned release APKs can't be installed)
+  BUILD_PROFILE: release
+  BUILD_DIR: release
 
 jobs:
   build-linux:
@@ -80,12 +82,12 @@ jobs:
           mkdir output
           cp target/${{ matrix.target }}/${{ env.BUILD_DIR }}/gopher64 output/gopher64-${{ matrix.arch }}
       - name: Upload file
-        if: ${{ github.ref_type == 'tag' }}
         uses: actions/upload-artifact@v7
         with:
           name: gopher64-${{ matrix.arch }}
           path: output/gopher64-${{ matrix.arch }}
           archive: false
+          retention-days: ${{ github.ref_type == 'tag' && 90 || 14 }}
 
   build-windows:
     runs-on: ${{ matrix.os }}
@@ -151,13 +153,13 @@ jobs:
           CC: clang-cl
           CXX: clang-cl
       - name: Upload unsigned artifact
-        if: ${{ github.ref_type == 'tag' }}
         id: upload-unsigned-artifact
         uses: actions/upload-artifact@v7
         with:
           name: gopher64-${{ matrix.arch }}
           path: output/gopher64-${{ matrix.arch }}.exe
           archive: true
+          retention-days: ${{ github.ref_type == 'tag' && 90 || 14 }}
       - name: SignPath
         if: ${{ github.ref_type == 'tag' }}
         uses: signpath/github-action-submit-signing-request@v3
@@ -240,14 +242,18 @@ jobs:
           xcrun notarytool submit --wait --apple-id "${{ secrets.APPLE_ID }}" --team-id "${{ secrets.APPLE_DEVELOPER_ID }}" --password "${{ secrets.APPLE_APP_PASSWORD }}" gopher64-${{ matrix.arch }}.zip
           xcrun stapler staple target/${{ matrix.target }}/${{ env.BUILD_DIR }}/bundle/osx/Gopher64.app
       - name: Upload file
-        if: ${{ github.ref_type == 'tag' }}
         uses: actions/upload-artifact@v7
         with:
           name: gopher64-${{ matrix.arch }}
           path: target/${{ matrix.target }}/${{ env.BUILD_DIR }}/bundle/osx
+          retention-days: ${{ github.ref_type == 'tag' && 90 || 14 }}
 
   build-android:
     runs-on: ${{ matrix.os }}
+    env:
+      # debug APKs are signed with the debug key and installable; release needs the keystore
+      BUILD_PROFILE: ${{ github.ref_type == 'tag' && 'release' || 'dev' }}
+      BUILD_DIR: ${{ github.ref_type == 'tag' && 'release' || 'debug' }}
     strategy:
       fail-fast: false
       matrix:
@@ -290,12 +296,12 @@ jobs:
           cp app/build/outputs/apk/${{ env.BUILD_DIR }}/app-${{ env.BUILD_DIR }}.apk output/gopher64-android.apk
           cp app/build/outputs/bundle/${{ env.BUILD_DIR }}/app-${{ env.BUILD_DIR }}.aab output/gopher64-android.aab
       - name: Upload apk
-        if: ${{ github.ref_type == 'tag' }}
         uses: actions/upload-artifact@v7
         with:
           name: gopher64-android-apk
           path: android-project/output/gopher64-android.apk
           archive: false
+          retention-days: ${{ github.ref_type == 'tag' && 90 || 14 }}
       - name: Upload aab
         if: ${{ github.ref_type == 'tag' }}
         uses: actions/upload-artifact@v7

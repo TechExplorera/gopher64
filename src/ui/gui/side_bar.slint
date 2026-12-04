@@ -11,6 +11,9 @@ export struct SideBarEntry {
 component SideBarButton inherits Rectangle {
     in property <bool> selected;
     in property <image> icon;
+    in property <string> label;
+    // expanded: icon + label in a row (wide desktop windows); otherwise icon only
+    in property <bool> expanded;
 
     callback clicked <=> touch.clicked;
 
@@ -26,20 +29,47 @@ component SideBarButton inherits Rectangle {
         animate opacity { duration: 150ms; }
     }
 
+    // accent marker on the left edge of the selected entry
+    marker := Rectangle {
+        x: 0px;
+        width: 3px;
+        height: parent.height * 0.5;
+        border-radius: 2px;
+        background: Palette.accent-foreground;
+        opacity: 0;
+        visible: root.expanded;
+
+        animate opacity { duration: 150ms; }
+    }
+
     icon-display := Image {
         source: root.icon;
         width: min(24px, max(0px, parent.width - 8px));
         height: self.width;
         colorize: Palette.foreground;
-        x: (parent.width - self.width) / 2;
+        x: root.expanded ? 14px : (parent.width - self.width) / 2;
         y: (parent.height - self.height) / 2;
 
         animate colorize { duration: 150ms; }
     }
 
+    label-display := Text {
+        visible: root.expanded;
+        text: root.label;
+        x: 50px;
+        width: max(0px, parent.width - self.x - 8px);
+        height: 100%;
+        vertical-alignment: center;
+        overflow: elide;
+        font-size: 14px;
+        color: Palette.foreground;
+        accessible-role: none;
+    }
+
     touch := TouchArea {
         width: 100%;
         height: 100%;
+        mouse-cursor: pointer;
     }
 
     states [
@@ -47,6 +77,9 @@ component SideBarButton inherits Rectangle {
             highlight.opacity: 1;
             highlight.background: Palette.accent-background;
             icon-display.colorize: Palette.accent-foreground;
+            label-display.color: Palette.accent-foreground;
+            label-display.font-weight: 700;
+            marker.opacity: 1;
         }
         pressed when touch.pressed && !root.selected: {
             highlight.opacity: 0.55;
@@ -62,6 +95,7 @@ component SideBarItem inherits Rectangle {
     in property <bool> selected;
     in property <image> icon;
     in property <string> label;
+    in property <bool> expanded;
 
     callback clicked <=> button.clicked;
 
@@ -75,13 +109,16 @@ component SideBarItem inherits Rectangle {
     }
 
     button := SideBarButton {
-        Tooltip {
+        // labels are already visible when expanded: tooltip only in icon mode
+        if !root.expanded: Tooltip {
             Text {
                 text: root.label;
             }
         }
 
         icon: root.icon;
+        label: root.label;
+        expanded: root.expanded;
         selected: root.selected;
     }
 }
@@ -90,6 +127,7 @@ export component SideBar inherits Rectangle {
     in property <[SideBarEntry]> model: [];
     in property <string> title: "Gopher64";
     in property <bool> portrait;
+    in property <bool> expanded;
     in-out property <int> current-item: 0;
 
     private property <length> extent: root.portrait ? root.width : root.height;
@@ -97,7 +135,55 @@ export component SideBar inherits Rectangle {
 
     background: Palette.background.darker(0.2);
 
-    FlexboxLayout {
+    if root.expanded && !root.portrait: VerticalLayout {
+        padding: 10px;
+        spacing: 4px;
+        alignment: start;
+
+        accessible-role: tab-list;
+        accessible-label: root.title;
+        accessible-item-count: root.model.length;
+
+        HorizontalLayout {
+            padding-bottom: 14px;
+            padding-top: 4px;
+            spacing: 10px;
+            Image {
+                source: @image-url("../../../data/icon/gopher64.png");
+                width: 36px;
+                height: 36px;
+            }
+
+            VerticalLayout {
+                alignment: center;
+                Text {
+                    text: root.title;
+                    font-size: 18px;
+                    font-weight: 700;
+                }
+
+                Text {
+                    text: "Nintendo 64";
+                    font-size: 11px;
+                    color: Palette.foreground.transparentize(0.45);
+                }
+            }
+        }
+
+        for item[index] in root.model: SideBarItem {
+            height: 42px;
+            tab-index: index;
+            icon: item.icon;
+            label: item.label;
+            expanded: true;
+            selected: index == root.current-item;
+            clicked => {
+                root.current-item = index;
+            }
+        }
+    }
+
+    if !root.expanded || root.portrait: FlexboxLayout {
         flex-direction: root.portrait ? row : column;
         flex-wrap: no-wrap;
         padding: 4px;

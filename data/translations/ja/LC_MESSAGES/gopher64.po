@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gopher64\n"
-"POT-Creation-Date: 2026-11-18 13:39+0000\n"
+"POT-Creation-Date: 2026-12-04 07:41+0000\n"
 "PO-Revision-Date: 2026-05-11 12:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
@@ -37,47 +37,47 @@ msgctxt "About"
 msgid "Source Code"
 msgstr "ソースコード"
 
-#: src/ui/gui/about_page.slint:59
+#: src/ui/gui/about_page.slint:61
 msgctxt "About"
 msgid "Donate (via Patreon)"
 msgstr "Patreonで寄付"
 
-#: src/ui/gui/about_page.slint:66
+#: src/ui/gui/about_page.slint:68
 msgctxt "About"
 msgid "Donate (via GitHub)"
 msgstr "GitHubで寄付"
 
-#: src/ui/gui/appwindow.slint:178
+#: src/ui/gui/appwindow.slint:194
 msgctxt "Menu"
-msgid "Local Game"
-msgstr "ローカルゲーム"
+msgid "Library"
+msgstr "ライブラリ"
 
-#: src/ui/gui/appwindow.slint:182
+#: src/ui/gui/appwindow.slint:198
 msgctxt "Menu"
 msgid "Controller Config"
 msgstr "コントローラー設定"
 
-#: src/ui/gui/appwindow.slint:186
+#: src/ui/gui/appwindow.slint:202
 msgctxt "Menu"
 msgid "Netplay"
 msgstr "ネットプレイ"
 
-#: src/ui/gui/appwindow.slint:190
+#: src/ui/gui/appwindow.slint:206
 msgctxt "Menu"
 msgid "Cheats"
 msgstr "チート"
 
-#: src/ui/gui/appwindow.slint:194
+#: src/ui/gui/appwindow.slint:210
 msgctxt "Menu"
 msgid "RetroAchievements"
 msgstr "RetroAchievements"
 
-#: src/ui/gui/appwindow.slint:198
+#: src/ui/gui/appwindow.slint:214
 msgctxt "Menu"
 msgid "Settings"
 msgstr "設定"
 
-#: src/ui/gui/appwindow.slint:202
+#: src/ui/gui/appwindow.slint:218
 msgctxt "Menu"
 msgid "About"
 msgstr "バージョン情報"
@@ -117,22 +117,22 @@ msgctxt "ControllerSettingsGrid"
 msgid "Profile"
 msgstr "プロファイル"
 
-#: src/ui/gui/controller_page.slint:168
+#: src/ui/gui/controller_page.slint:169
 msgctxt "ControllerConfig"
 msgid "Controller Configuration"
 msgstr "コントローラー設定"
 
-#: src/ui/gui/controller_page.slint:181
+#: src/ui/gui/controller_page.slint:182
 msgctxt "ControllerConfig"
 msgid "Configure Input Profile"
 msgstr "入力プロファイルを設定"
 
-#: src/ui/gui/controller_page.slint:197
+#: src/ui/gui/controller_page.slint:198
 msgctxt "ControllerConfig"
 msgid "Controller Settings"
 msgstr "ポート設定"
 
-#: src/ui/gui/controller_page.slint:207
+#: src/ui/gui/controller_page.slint:208
 msgctxt "ControllerConfig"
 msgid "Controller Assignment"
 msgstr "コントローラーの割り当て"
@@ -157,78 +157,139 @@ msgctxt "InputProfileDialog"
 msgid "Deadzone Percentage"
 msgstr "デッドゾーン（％）"
 
-#: src/ui/gui/input_profile.slint:83
+#: src/ui/gui/input_profile.slint:81
 msgctxt "InputProfileDialog"
 msgid "Use DirectInput"
 msgstr "DirectInputを使用"
 
-#: src/ui/gui/input_profile.slint:94
+#: src/ui/gui/input_profile.slint:92
 msgctxt "InputProfileDialog"
 msgid "Modify Profile"
 msgstr "プロファイルを変更"
 
-#: src/ui/gui/input_profile.slint:94
+#: src/ui/gui/input_profile.slint:92
 msgctxt "InputProfileDialog"
 msgid "Start Profile Creation Wizard"
 msgstr "プロファイル作成ウィザードを開始"
 
-#: src/ui/gui/input_profile.slint:102 src/ui/gui/input_profile.slint:128
+#: src/ui/gui/input_profile.slint:100 src/ui/gui/input_profile.slint:126
 msgctxt "InputProfileDialog"
 msgid "Delete Profile"
 msgstr "プロファイルを削除"
 
-#: src/ui/gui/input_profile.slint:111 src/ui/gui/input_profile.slint:137
+#: src/ui/gui/input_profile.slint:109 src/ui/gui/input_profile.slint:135
 msgctxt "InputProfileDialog"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/ui/gui/input_profile.slint:123
+#: src/ui/gui/input_profile.slint:121
 msgctxt "InputProfileDialog"
 msgid "Delete profile “{}”?"
 msgstr "プロファイル「{}」を削除しますか？"
 
-#: src/ui/gui/input_profile.slint:147
+#: src/ui/gui/input_profile.slint:145
 msgctxt "InputProfileDialog"
 msgid ""
-"When using DirectInput and/or keyboard, navigate the dialog using the arrow "
-"keys.\n"
+"When using DirectInput and/or keyboard, navigate the dialog using the arrow keys.\n"
 "Press Enter to begin binding a button/axis.\n"
 "Press Delete to remove a binding.\n"
 "\n"
-"When using a PlayStation-style controller, navigate the dialog using the D-"
-"pad.\n"
+"When using a PlayStation-style controller, navigate the dialog using the D-pad.\n"
 "Press the South/East button to begin binding a button/axis.\n"
 "Press the North/West button to remove a binding."
 msgstr ""
-"DirectInputやキーボードを使用する場合は、矢印キーでダイアログを"
-"操作します。\n"
+"DirectInputやキーボードを使用する場合は、矢印キーでダイアログを操作します。\n"
 "Enterキーでボタンや軸の割り当てを開始します。\n"
 "Deleteキーで割り当てを解除します。\n"
 "\n"
-"PlayStationタイプのコントローラーを使用する場合は、十字キーでダイアログを"
-"操作します。\n"
+"PlayStationタイプのコントローラーを使用する場合は、十字キーでダイアログを操作します。\n"
 "右側の4つのボタンのうち、下または右のボタンで割り当てを開始します。\n"
 "上または左のボタンで割り当てを解除します。"
 
-#: src/ui/gui/localgame_page.slint:19
-msgctxt "LocalGame"
-msgid "Local Game"
-msgstr "ローカルゲーム"
+#: src/ui/gui/localgame_page.slint:123
+msgctxt "GameRow"
+msgid "Favorite"
+msgstr "お気に入り"
 
-#: src/ui/gui/localgame_page.slint:24
+#: src/ui/gui/localgame_page.slint:137
+msgctxt "GameRow"
+msgid "Play"
+msgstr "プレイ"
+
+#: src/ui/gui/localgame_page.slint:157
+msgctxt "LocalGame"
+msgid "Library"
+msgstr "ライブラリ"
+
+#: src/ui/gui/localgame_page.slint:162
 msgctxt "LocalGame"
 msgid "Open ROM"
 msgstr "ROMを開く"
 
-#: src/ui/gui/localgame_page.slint:32
+#: src/ui/gui/localgame_page.slint:171
+msgctxt "LocalGame"
+msgid "Change ROM Folder"
+msgstr "ROMフォルダを変更"
+
+#: src/ui/gui/localgame_page.slint:178
+msgctxt "LocalGame"
+msgid "Refresh"
+msgstr "更新"
+
+#: src/ui/gui/localgame_page.slint:186
 msgctxt "LocalGame"
 msgid "Open Saves Folder"
 msgstr "セーブフォルダーを開く"
 
-#: src/ui/gui/localgame_page.slint:49
+#: src/ui/gui/localgame_page.slint:200
 msgctxt "LocalGame"
-msgid "Recent ROMs"
-msgstr "最近使ったROM"
+msgid "A game is running. Close it to start another one."
+msgstr "ゲームを実行中です。別のゲームを開始するには終了してください。"
+
+#: src/ui/gui/localgame_page.slint:207
+msgctxt "LocalGame"
+msgid "Recently Played"
+msgstr "最近プレイしたゲーム"
+
+#: src/ui/gui/localgame_page.slint:225 src/ui/gui/localgame_page.slint:248
+msgctxt "LocalGame"
+msgid "Game Library"
+msgstr "ゲームライブラリ"
+
+#: src/ui/gui/localgame_page.slint:230
+msgctxt "LocalGame"
+msgid "Choose a folder with your N64 ROMs to build your library. Subfolders are scanned too."
+msgstr "N64のROMが入ったフォルダを選んでライブラリを作成します。サブフォルダも検索されます。"
+
+#: src/ui/gui/localgame_page.slint:237
+msgctxt "LocalGame"
+msgid "Choose ROM Folder"
+msgstr "ROMフォルダを選択"
+
+#: src/ui/gui/localgame_page.slint:257
+msgctxt "LocalGame"
+msgid "Search games…"
+msgstr "ゲームを検索…"
+
+#: src/ui/gui/localgame_page.slint:269
+msgctxt "LocalGame"
+msgid "Scanning…"
+msgstr "検索中…"
+
+#: src/ui/gui/localgame_page.slint:270
+msgctxt "LocalGame"
+msgid "{} of {} games"
+msgstr "{} / {} ゲーム"
+
+#: src/ui/gui/localgame_page.slint:282
+msgctxt "LocalGame"
+msgid "No ROMs found in this folder (.z64, .n64, .v64, .zip, .7z, .bin)."
+msgstr "このフォルダにROMが見つかりません (.z64, .n64, .v64, .zip, .7z, .bin)。"
+
+#: src/ui/gui/localgame_page.slint:288
+msgctxt "LocalGame"
+msgid "No games match your search."
+msgstr "検索に一致するゲームはありません。"
 
 #: src/ui/gui/netplay_create.slint:7
 msgctxt "NetplayCreate"
@@ -272,8 +333,7 @@ msgstr "ROMを選択"
 
 #: src/ui/gui/netplay_create.slint:82
 msgctxt "NetplayCreate"
-msgid ""
-"This game has cheats enabled. Cheats will be synchronized with other players."
+msgid "This game has cheats enabled. Cheats will be synchronized with other players."
 msgstr "このゲームではチートが有効です。チートは他のプレイヤーと同期されます。"
 
 #: src/ui/gui/netplay_create.slint:87
@@ -376,12 +436,12 @@ msgctxt "Netplay"
 msgid "Join Session"
 msgstr "セッションに参加"
 
-#: src/ui/gui/netplay_page.slint:58
+#: src/ui/gui/netplay_page.slint:60
 msgctxt "Netplay"
 msgid "Netplay Discord Channel"
 msgstr "ネットプレイ用Discordチャンネル"
 
-#: src/ui/gui/netplay_page.slint:65
+#: src/ui/gui/netplay_page.slint:67
 msgctxt "Netplay"
 msgid "Provide Feedback"
 msgstr "フィードバックを送る"
@@ -435,8 +495,7 @@ msgstr "送信"
 msgctxt "NetplayWait"
 msgid ""
 "Setting the input delay too low will cause frequent rollbacks.\n"
-"You can lower the input delay in-game by pressing \"Alt+[\" and raise it "
-"with \"Alt+]\"."
+"You can lower the input delay in-game by pressing \"Alt+[\" and raise it with \"Alt+]\"."
 msgstr ""
 "入力遅延が小さすぎると、ロールバックが頻繁に発生します。\n"
 "「Alt+[」でゲーム内の入力遅延を下げ、「Alt+]」で上げることができます。"
@@ -526,105 +585,140 @@ msgctxt "RetroAchievements"
 msgid "View Supported Games"
 msgstr "対応ゲームを表示"
 
-#: src/ui/gui/settings_page.slint:59
+#: src/ui/gui/settings_page.slint:60
 msgctxt "Settings"
 msgid "Settings"
 msgstr "設定"
 
-#: src/ui/gui/settings_page.slint:67
+#: src/ui/gui/settings_page.slint:90
 msgctxt "Settings"
-msgid "Game"
-msgstr "ゲーム"
+msgid "Video"
+msgstr "ビデオ"
 
-#: src/ui/gui/settings_page.slint:81
+#: src/ui/gui/settings_page.slint:99
 msgctxt "Settings"
 msgid "Resolution:"
 msgstr "解像度："
 
-#: src/ui/gui/settings_page.slint:96
+#: src/ui/gui/settings_page.slint:114
 msgctxt "Settings"
 msgid "SSAA downscaling"
 msgstr "SSAAダウンスケール"
 
-#: src/ui/gui/settings_page.slint:104
+#: src/ui/gui/settings_page.slint:122
 msgctxt "Settings"
 msgid "Integer Scaling"
 msgstr "整数倍スケーリング"
 
-#: src/ui/gui/settings_page.slint:112
+#: src/ui/gui/settings_page.slint:130
 msgctxt "Settings"
 msgid "Fullscreen"
 msgstr "全画面表示"
 
-#: src/ui/gui/settings_page.slint:120
+#: src/ui/gui/settings_page.slint:138
 msgctxt "Settings"
 msgid "Widescreen (stretch)"
 msgstr "ワイド画面（引き伸ばし）"
 
-#: src/ui/gui/settings_page.slint:128
+#: src/ui/gui/settings_page.slint:146
 msgctxt "Settings"
 msgid "VSync"
 msgstr "垂直同期（VSync）"
 
-#: src/ui/gui/settings_page.slint:136
+#: src/ui/gui/settings_page.slint:154
 msgctxt "Settings"
 msgid "Apply CRT shader"
 msgstr "CRTシェーダーを適用"
 
-#: src/ui/gui/settings_page.slint:148
+#: src/ui/gui/settings_page.slint:164
+msgctxt "Settings"
+msgid "Emulation"
+msgstr "エミュレーション"
+
+#: src/ui/gui/settings_page.slint:170
 msgctxt "Settings"
 msgid "Overclock N64 CPU (may cause bugs)"
 msgstr "N64のCPUをオーバークロック（不具合の原因になることがあります）"
 
-#: src/ui/gui/settings_page.slint:156
+#: src/ui/gui/settings_page.slint:178
 msgctxt "Settings"
 msgid "Disable Expansion Pak"
 msgstr "メモリー拡張パックを無効にする"
 
-#: src/ui/gui/settings_page.slint:164
+#: src/ui/gui/settings_page.slint:186
 msgctxt "Settings"
 msgid "Enable Rewind"
 msgstr "巻き戻しを有効にする"
 
-#: src/ui/gui/settings_page.slint:172
+#: src/ui/gui/settings_page.slint:194
 msgctxt "Settings"
 msgid "Emulate UNFLoader"
 msgstr "UNFLoaderをエミュレート"
 
-#: src/ui/gui/settings_page.slint:180
+#: src/ui/gui/settings_page.slint:202
 msgctxt "Settings"
 msgid "Emulate VRU"
 msgstr "VRUをエミュレート"
 
-#: src/ui/gui/settings_page.slint:191
+#: src/ui/gui/settings_page.slint:213
 msgctxt "Settings"
-msgid "UI"
-msgstr "UI"
+msgid "Interface"
+msgstr "インターフェース"
 
-#: src/ui/gui/settings_page.slint:198
+#: src/ui/gui/settings_page.slint:220
 msgctxt "Settings"
 msgid "Theme:"
 msgstr "テーマ："
 
-#: src/ui/gui/settings_page.slint:204
+#: src/ui/gui/settings_page.slint:226
 msgctxt "Settings"
 msgid "System"
 msgstr "システム"
 
-#: src/ui/gui/settings_page.slint:204
+#: src/ui/gui/settings_page.slint:226
 msgctxt "Settings"
 msgid "Dark"
 msgstr "ダーク"
 
-#: src/ui/gui/settings_page.slint:204
+#: src/ui/gui/settings_page.slint:226
 msgctxt "Settings"
 msgid "Light"
 msgstr "ライト"
+
+#: src/ui/gui/settings_page.slint:237
+msgctxt "Settings"
+msgid "Restore Defaults"
+msgstr "既定値に戻す"
+
+#: src/ui/gui/settings_page.slint:244
+msgctxt "Settings"
+msgid "Resets video and emulation options (theme and controllers are kept)."
+msgstr "ビデオとエミュレーションの設定をリセットします（テーマとコントローラーは保持されます）。"
 
 #: src/ui/gui/vru_dialog.slint:7
 msgctxt "VruDialog"
 msgid "What Would You Like To Say?"
 msgstr "何と言いますか？"
+
+#~ msgctxt "Menu"
+#~ msgid "Local Game"
+#~ msgstr "ローカルゲーム"
+
+#~ msgctxt "LocalGame"
+#~ msgid "Local Game"
+#~ msgstr "ローカルゲーム"
+
+#~ msgctxt "LocalGame"
+#~ msgid "Recent ROMs"
+#~ msgstr "最近使ったROM"
+
+#~ msgctxt "Settings"
+#~ msgid "Game"
+#~ msgstr "ゲーム"
+
+#~ msgctxt "Settings"
+#~ msgid "UI"
+#~ msgstr "UI"
 
 #~ msgctxt "NetplayCreate"
 #~ msgid "Server:"
@@ -648,9 +742,7 @@ msgstr "何と言いますか？"
 
 #~ msgctxt "NetplayCreate"
 #~ msgid "Creating server, please wait...This may take about 30 seconds."
-#~ msgstr ""
-#~ "サーバーを作成しています。しばらくお待ちください… 最大約30秒かかることがあ"
-#~ "ります。"
+#~ msgstr "サーバーを作成しています。しばらくお待ちください… 最大約30秒かかることがあります。"
 
 #~ msgctxt "ControllerConfig"
 #~ msgid "Port"

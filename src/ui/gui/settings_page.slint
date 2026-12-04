@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import {
+    Button,
     GroupBox,
     ComboBox,
     Switch,
@@ -57,20 +58,37 @@ component LabeledSwitch inherits HorizontalLayout {
 
 export component Settings inherits Page {
     title: @tr("Settings");
-    content-max-width: root.two-columns ? 560px : 380px;
+    content-max-width: root.two-columns ? 640px : 380px;
+
+    // keep in sync with the defaults in src/ui/config.rs
+    function restore_defaults() {
+        SettingsData.resolution = 0;
+        SettingsData.ssaa = false;
+        SettingsData.integer_scaling = false;
+        SettingsData.fullscreen = false;
+        SettingsData.widescreen = false;
+        SettingsData.vsync = true;
+        SettingsData.apply_crt_shader = false;
+        SettingsData.overclock_n64_cpu = false;
+        SettingsData.disable_expansion_pak = false;
+        SettingsData.rewind = false;
+        SettingsData.emulate_usb = false;
+        SettingsData.emulate_vru = false;
+    }
 
     VerticalLayout {
         spacing: root.two-columns ? 4px : 12px;
         alignment: start;
 
-        GroupBox {
-            title: @tr("Game");
-            FlexboxLayout {
-                flex-direction: root.two-columns ? row : column;
-                flex-wrap: no-wrap;
-                spacing: root.two-columns ? 24px : 12px;
-                cross-axis-alignment: start;
+        FlexboxLayout {
+            flex-direction: root.two-columns ? row : column;
+            flex-wrap: no-wrap;
+            spacing: 12px;
+            cross-axis-alignment: stretch;
 
+            GroupBox {
+                title: @tr("Video");
+                horizontal-stretch: 1;
                 VerticalLayout {
                     spacing: 4px;
                     alignment: start;
@@ -140,7 +158,11 @@ export component Settings inherits Page {
                         }
                     }
                 }
+            }
 
+            GroupBox {
+                title: @tr("Emulation");
+                horizontal-stretch: 1;
                 VerticalLayout {
                     spacing: 4px;
                     alignment: start;
@@ -188,7 +210,7 @@ export component Settings inherits Page {
         }
 
         GroupBox {
-            title: @tr("UI");
+            title: @tr("Interface");
             VerticalLayout {
                 alignment: start;
                 ActionRow {
@@ -206,6 +228,24 @@ export component Settings inherits Page {
                         selected => {
                             SettingsData.theme = self.current-index;
                         }
+                    }
+                }
+
+                ActionRow {
+                    alignment: start;
+                    Button {
+                        text: @tr("Restore Defaults");
+                        clicked => {
+                            root.restore_defaults();
+                        }
+                    }
+
+                    Text {
+                        text: @tr("Resets video and emulation options (theme and controllers are kept).");
+                        font-size: 11px;
+                        wrap: word-wrap;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
                     }
                 }
 
