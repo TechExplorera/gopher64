@@ -1,7 +1,7 @@
 // Copyright © SixtyFPS GmbH <info@slint.dev>
 // SPDX-License-Identifier: MIT
 
-import { Button, GroupBox } from "std-widgets.slint";
+import { Button, GroupBox, LineEdit, Palette } from "std-widgets.slint";
 import { ActionRow, LabelButton, Page } from "page.slint";
 import { AboutData, NewVersionButton } from "about_page.slint";
 
@@ -11,20 +11,174 @@ export global State {
     in-out property <[{ a: string, b: string }]> recent_roms;
 }
 
+export struct LibraryEntry {
+    path: string,
+    name: string,
+    details: string,
+    favorite: bool,
+}
+
+export global LibraryData {
+    in-out property <string> library_dir;
+    in-out property <string> query;
+    in-out property <[LibraryEntry]> games;
+    in-out property <int> total;
+    in-out property <bool> scanning;
+}
+
+component IconButton inherits Rectangle {
+    in property <image> icon;
+    in property <color> tint: Palette.foreground;
+    in property <string> tooltip;
+    callback clicked <=> touch.clicked;
+
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    background: touch.has-hover ? Palette.control-background : transparent;
+    accessible-role: button;
+    accessible-label: root.tooltip;
+    accessible-action-default => {
+        touch.clicked();
+    }
+
+    Image {
+        source: root.icon;
+        width: 20px;
+        height: 20px;
+        colorize: root.tint;
+    }
+
+    touch := TouchArea { }
+}
+
+component GameRow inherits Rectangle {
+    in property <LibraryEntry> game;
+    in property <bool> enabled: true;
+    callback play(string);
+    callback toggle_favorite(string);
+
+    height: 56px;
+    border-radius: 10px;
+    background: touch.has-hover && root.enabled ? Palette.control-background : transparent;
+
+    animate background { duration: 120ms; }
+
+    touch := TouchArea {
+        mouse-cursor: root.enabled ? pointer : default;
+        double-clicked => {
+            if root.enabled {
+                root.play(root.game.path);
+            }
+        }
+    }
+
+    HorizontalLayout {
+        padding-left: 10px;
+        padding-right: 8px;
+        spacing: 12px;
+
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 38px;
+                height: 38px;
+                border-radius: 10px;
+                background: Palette.accent-background;
+                Image {
+                    source: @image-url("../../../data/ui/icons/local_game.svg");
+                    width: 22px;
+                    height: 22px;
+                    colorize: Palette.accent-foreground;
+                }
+            }
+        }
+
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            spacing: 2px;
+            Text {
+                text: root.game.name;
+                font-size: 14px;
+                font-weight: 600;
+                overflow: elide;
+            }
+
+            Text {
+                text: root.game.details;
+                font-size: 11px;
+                color: Palette.foreground.transparentize(0.4);
+                overflow: elide;
+            }
+        }
+
+        VerticalLayout {
+            alignment: center;
+            IconButton {
+                icon: root.game.favorite
+                    ? @image-url("../../../data/ui/icons/star.svg")
+                    : @image-url("../../../data/ui/icons/star_outline.svg");
+                tint: root.game.favorite ? #f5b301 : Palette.foreground.transparentize(0.45);
+                tooltip: @tr("Favorite");
+                // the running game process rewrites config.json on exit, so changes made
+                // meanwhile would be lost
+                clicked => {
+                    if root.enabled {
+                        root.toggle_favorite(root.game.path);
+                    }
+                }
+            }
+        }
+
+        VerticalLayout {
+            alignment: center;
+            Button {
+                text: @tr("Play");
+                primary: true;
+                enabled: root.enabled;
+                clicked => {
+                    root.play(root.game.path);
+                }
+            }
+        }
+    }
+}
+
 export component LocalGame inherits Page {
     callback open_rom_button_clicked;
     callback saves_folder_button_clicked;
     callback newversion_button_clicked;
     callback recent_rom_button_clicked(string);
-    title: @tr("Local Game");
-    content-max-width: 440px;
+    callback library_choose_dir;
+    callback library_refresh;
+    callback library_query_changed;
+    callback library_toggle_favorite(string);
+    title: @tr("Library");
+    content-max-width: 760px;
 
     ActionRow {
         Button {
             text: @tr("Open ROM");
+            primary: true;
             enabled: !State.game_running;
             clicked => {
                 open_rom_button_clicked();
+            }
+        }
+
+        if !State.is_android && LibraryData.library_dir != "": Button {
+            text: @tr("Change ROM Folder");
+            clicked => {
+                library_choose_dir();
+            }
+        }
+
+        if !State.is_android && LibraryData.library_dir != "": Button {
+            text: @tr("Refresh");
+            enabled: !LibraryData.scanning;
+            clicked => {
+                library_refresh();
             }
         }
 
@@ -42,26 +196,107 @@ export component LocalGame inherits Page {
         }
     }
 
-    if State.recent_roms.length > 0: HorizontalLayout {
-        alignment: center;
+    if State.game_running: Text {
+        text: @tr("A game is running. Close it to start another one.");
+        horizontal-alignment: center;
+        color: Palette.accent-background;
+        wrap: word-wrap;
+    }
 
-        GroupBox {
-            title: @tr("Recent ROMs");
+    if State.recent_roms.length > 0: GroupBox {
+        title: @tr("Recently Played");
+
+        FlexboxLayout {
+            flex-wrap: wrap;
+            spacing: 8px;
+
+            for rom in State.recent_roms: LabelButton {
+                label: rom.b;
+                max-width: 340px;
+                enabled: !State.game_running;
+                clicked => {
+                    recent_rom_button_clicked(rom.a);
+                }
+            }
+        }
+    }
+
+    if !State.is_android && LibraryData.library_dir == "": GroupBox {
+        title: @tr("Game Library");
+
+        VerticalLayout {
+            spacing: 10px;
+            Text {
+                text: @tr("Choose a folder with your N64 ROMs to build your library. Subfolders are scanned too.");
+                wrap: word-wrap;
+                horizontal-alignment: center;
+            }
+
+            ActionRow {
+                Button {
+                    text: @tr("Choose ROM Folder");
+                    primary: true;
+                    clicked => {
+                        library_choose_dir();
+                    }
+                }
+            }
+        }
+    }
+
+    if !State.is_android && LibraryData.library_dir != "": GroupBox {
+        title: @tr("Game Library");
+
+        VerticalLayout {
+            spacing: 8px;
 
             HorizontalLayout {
-                alignment: center;
-
-                VerticalLayout {
-                    spacing: 8px;
-
-                    for rom in State.recent_roms: LabelButton {
-                        label: rom.b;
-                        label-alignment: left;
-                        enabled: !State.game_running;
-                        clicked => {
-                            recent_rom_button_clicked(rom.a);
-                        }
+                spacing: 8px;
+                LineEdit {
+                    horizontal-stretch: 1;
+                    placeholder-text: @tr("Search games…");
+                    text: LibraryData.query;
+                    edited(text) => {
+                        LibraryData.query = text;
+                        library_query_changed();
                     }
+                }
+
+                Text {
+                    vertical-alignment: center;
+                    color: Palette.foreground.transparentize(0.35);
+                    text: LibraryData.scanning
+                        ? @tr("Scanning…")
+                        : @tr("{} of {} games", LibraryData.games.length, LibraryData.total);
+                }
+            }
+
+            Text {
+                text: LibraryData.library_dir;
+                font-size: 11px;
+                color: Palette.foreground.transparentize(0.45);
+                overflow: elide;
+            }
+
+            if !LibraryData.scanning && LibraryData.total == 0: Text {
+                text: @tr("No ROMs found in this folder (.z64, .n64, .v64, .zip, .7z, .bin).");
+                wrap: word-wrap;
+                horizontal-alignment: center;
+            }
+
+            if !LibraryData.scanning && LibraryData.total > 0 && LibraryData.games.length == 0: Text {
+                text: @tr("No games match your search.");
+                horizontal-alignment: center;
+            }
+
+            for game in LibraryData.games: GameRow {
+                game: game;
+                enabled: !State.game_running;
+                play(path) => {
+                    recent_rom_button_clicked(path);
+                }
+                toggle_favorite(path) => {
+                    library_toggle_favorite(path);
                 }
             }
         }

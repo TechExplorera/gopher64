@@ -187,7 +187,12 @@ pub fn run(args: Args, arg_count: usize) -> std::io::Result<()> {
 
         device.ui.config.ui.recent_roms.retain(|x| *x != game);
         device.ui.config.ui.recent_roms.insert(0, game);
-        device.ui.config.ui.recent_roms.truncate(5);
+        device
+            .ui
+            .config
+            .ui
+            .recent_roms
+            .truncate(ui::config::MAX_RECENT_ROMS);
 
         if args.fullscreen {
             device.ui.video.fullscreen = true;

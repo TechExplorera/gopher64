@@ -21,7 +21,7 @@ import { SettingsData } from "settings_page.slint";
 import { RAData } from "retroachievements_page.slint";
 import { AboutData } from "about_page.slint";
 import { ControllerData } from "controller_page.slint";
-import { State } from "localgame_page.slint";
+import { State, LibraryData, LibraryEntry } from "localgame_page.slint";
 import { CheatsData } from "cheat_page.slint";
 import { InputProfileDialog, InputProfileData } from "input_profile.slint";
 import { NetplayData } from "netplay_page.slint";
@@ -64,6 +64,15 @@ export component AppWindow inherits Window {
     callback ra_show_profile_clicked;
     callback ra_toggled(bool, bool, bool, bool, bool);
     callback controller_window_created;
+    callback library_choose_dir;
+    callback library_refresh;
+    callback library_query_changed;
+    callback library_toggle_favorite(string);
+    in-out property library_dir <=> LibraryData.library_dir;
+    in-out property library_query <=> LibraryData.query;
+    in-out property library_games <=> LibraryData.games;
+    in-out property library_total <=> LibraryData.total;
+    in-out property library_scanning <=> LibraryData.scanning;
     in property version <=> AboutData.version;
     in property has_update <=> AboutData.has_update;
     in-out property ra_username <=> RAData.ra_username;
@@ -143,7 +152,9 @@ export component AppWindow inherits Window {
     private property <string> popup_message;
     private property <bool> popup_has_close;
     private property <bool> is-portrait: root.width < root.height;
-    private property <length> bar-thickness: 56px;
+    // wide desktop windows get a sidebar with labels; phones/narrow windows keep the icon bar
+    private property <bool> sidebar-expanded: !root.is_android && !root.is-portrait && root.width >= 860px;
+    private property <length> bar-thickness: root.sidebar-expanded ? 210px : 56px;
     private property <length> safe-left: root.safe-area-insets.left;
     private property <length> safe-top: root.safe-area-insets.top;
     private property <length> safe-right: root.safe-area-insets.right;
@@ -168,18 +179,19 @@ export component AppWindow inherits Window {
 
     min-width: root.is_android ? 0px : 320px;
     min-height: root.is_android ? 0px : 240px;
-    preferred-width: 800px;
-    preferred-height: 650px;
+    preferred-width: 1000px;
+    preferred-height: 700px;
     title: "Gopher64";
     icon: @image-url("../../../data/icon/gopher64.png");
 
     side-bar := SideBar {
         portrait: root.is-portrait;
+        expanded: root.sidebar-expanded;
         title: "Gopher64";
         model: [
             {
                 icon: @image-url("../../../data/ui/icons/local_game.svg"),
-                label: @tr("Menu" => "Local Game"),
+                label: @tr("Menu" => "Library"),
             },
             {
                 icon: @image-url("../../../data/ui/icons/controller.svg"),
@@ -233,6 +245,18 @@ export component AppWindow inherits Window {
             }
             recent_rom_button_clicked(rom) => {
                 recent_rom_button_clicked(rom);
+            }
+            library_choose_dir => {
+                library_choose_dir();
+            }
+            library_refresh => {
+                library_refresh();
+            }
+            library_query_changed => {
+                library_query_changed();
+            }
+            library_toggle_favorite(path) => {
+                library_toggle_favorite(path);
             }
         }
         if(side-bar.current-item == 1 && !show_input_profile): ControllerConfig {

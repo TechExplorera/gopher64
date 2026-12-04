@@ -1,5 +1,8 @@
 use crate::ui;
 
+/// Entries kept in the "Recently Played" list.
+pub const MAX_RECENT_ROMS: usize = 8;
+
 #[derive(Clone, serde::Serialize, serde::Deserialize)]
 pub struct InputKeyButton {
     pub id: i32,
@@ -76,6 +79,11 @@ pub struct Ui {
     pub theme: i32,
     pub rom_dir: std::path::PathBuf,
     pub recent_roms: Vec<String>,
+    // added later: default keeps older config.json files loadable
+    #[serde(default)]
+    pub library_dir: std::path::PathBuf,
+    #[serde(default)]
+    pub favorites: Vec<String>,
 }
 
 #[derive(Default, serde::Serialize, serde::Deserialize)]
@@ -205,6 +213,8 @@ impl Config {
                 theme: 0,
                 rom_dir: std::path::PathBuf::new(),
                 recent_roms: Vec::new(),
+                library_dir: std::path::PathBuf::new(),
+                favorites: Vec::new(),
             },
             write_to_disk: false,
         }

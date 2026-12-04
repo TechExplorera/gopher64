@@ -482,6 +482,7 @@ fn controller_window(app: &AppWindow, config: &ui::config::Config) {
 pub fn save_settings(app: &AppWindow) {
     let mut config = ui::config::Config::new();
     config.ui.rom_dir = app.get_rom_dir().to_string().into();
+    config.ui.library_dir = app.get_library_dir().to_string().into();
     config.video.integer_scaling = app.get_integer_scaling();
     config.video.ssaa = app.get_ssaa();
     config.video.fullscreen = app.get_fullscreen();
@@ -578,6 +579,7 @@ pub fn app_window(
         settings_window(app, &config);
         controller_window(app, &config);
         local_game_window(app, &config);
+        ui::library::library_window(app, &config);
     }
     let lobby_tasks = ui::netplay::netplay_window(app, no_intro_map.clone());
     ui::cheats::cheats_window(app, no_intro_map);
@@ -712,7 +714,9 @@ pub fn update_recent_roms(app: &AppWindow, file_path: std::path::PathBuf) {
     ));
 
     for rom in app.get_recent_roms().iter() {
-        if rom.0 != file_path.to_str().unwrap() && recent_roms.row_count() < 5 && rom_exists(&rom.0)
+        if rom.0 != file_path.to_str().unwrap()
+            && recent_roms.row_count() < ui::config::MAX_RECENT_ROMS
+            && rom_exists(&rom.0)
         {
             recent_roms.push(rom);
         }

@@ -66,7 +66,10 @@ slint-build = { version = "1.12", optional = true }
 cc = { version = "1.2", features = ["parallel"] }
 
 [profile.release]
-lto = "thin"
+# full LTO + one codegen unit: slower to build, faster emulation (cross-crate inlining
+# of the CPU/RSP/RDP hot paths)
+lto = "fat"
+codegen-units = 1
 strip = true
 
 [profile.release-with-debug]
